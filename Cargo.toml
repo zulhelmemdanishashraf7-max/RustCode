@@ -1,0 +1,17 @@
+[package]
+name = "rustcode"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "=0.27.2"
+egui_extras = { version = "=0.27.2", features = ["syntect"] }
+rfd = "0.14"
+arboard = "3"
+
+[profile.release]
+lto = true
+strip = true
+
+[build-dependencies]
+winresource = "0.1"
