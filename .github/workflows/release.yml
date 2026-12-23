@@ -1,0 +1,20 @@
+name: Release installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+permissions:
+  contents: write
+jobs:
+  installer:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 nsis
+      - run: rustup target add x86_64-pc-windows-gnu
+      - run: cargo build --release --locked --target x86_64-pc-windows-gnu
+      - run: makensis installer/rustcode.nsi
+      - run: gh release upload v0.1.0 RustCode-Setup.exe --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
