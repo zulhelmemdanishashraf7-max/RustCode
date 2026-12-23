@@ -4,6 +4,14 @@
 
 RustCode ialah editor kod desktop yang ringkas, bergaya VS Code, ditulis dalam Rust dengan [egui](https://github.com/emilk/egui). Ia projek berasingan, bukan produk Microsoft dan bukan salinan kod VS Code.
 
+## Screenshot
+
+*Diambil daripada binaan Linux; paparan Windows mungkin berbeza sedikit.*
+
+![Editor dengan Explorer dan kod Rust](docs/editor.png)
+
+![Panel Terminal](docs/terminal.png)
+
 ## Ciri-ciri
 
 - **Explorer:** buka folder, cipta fail baharu, ikon ikut jenis fail dan Outline.
